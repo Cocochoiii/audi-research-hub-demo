@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AIR Research Hub - Enterprise Research Management Platform" />
+    <meta name="theme-color" content="#BB0A30" />
+    <title>AIR Research Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      #initial-loader {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000;
+        display: flex; align-items: center; justify-content: center; z-index: 9999;
+        transition: opacity 0.3s ease;
+      }
+      .loader-rings { position: relative; width: 120px; height: 30px; }
+      .loader-rings svg { width: 100%; height: 100%; }
+      .loader-rings circle { fill: none; stroke: #BB0A30; stroke-width: 2; animation: ringPulse 1.5s ease-in-out infinite; }
+      .loader-rings circle:nth-child(1) { animation-delay: 0s; }
+      .loader-rings circle:nth-child(2) { animation-delay: 0.15s; }
+      .loader-rings circle:nth-child(3) { animation-delay: 0.3s; }
+      .loader-rings circle:nth-child(4) { animation-delay: 0.45s; }
+      @keyframes ringPulse { 0%, 100% { opacity: 0.3; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1); } }
+    </style>
+  </head>
+  <body>
+    <div id="initial-loader">
+      <div class="loader-rings">
+        <svg viewBox="0 0 120 30">
+          <circle cx="15" cy="15" r="12" /><circle cx="40" cy="15" r="12" />
+          <circle cx="65" cy="15" r="12" /><circle cx="90" cy="15" r="12" />
+        </svg>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

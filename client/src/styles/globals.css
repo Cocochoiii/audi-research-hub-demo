@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { @apply border-audi-gray-800; }
+  body { @apply bg-audi-black text-white antialiased; font-family: 'Inter', system-ui, sans-serif; }
+  ::-webkit-scrollbar { @apply w-2 h-2; }
+  ::-webkit-scrollbar-track { @apply bg-audi-gray-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-audi-gray-700 rounded-full hover:bg-audi-gray-600; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply bg-audi-red text-white hover:bg-audi-red-light active:bg-audi-red-dark shadow-lg shadow-audi-red/20; }
+  .btn-secondary { @apply bg-audi-gray-800 text-white hover:bg-audi-gray-700 border border-audi-gray-700; }
+  .btn-ghost { @apply text-audi-gray-400 hover:text-white hover:bg-audi-gray-800; }
+  .btn-outline { @apply border border-audi-gray-700 text-audi-gray-300 hover:border-audi-red hover:text-audi-red bg-transparent; }
+  
+  .input { @apply w-full px-4 py-2.5 bg-audi-gray-900 border border-audi-gray-700 rounded-lg text-white placeholder-audi-gray-500 focus:border-audi-red focus:ring-1 focus:ring-audi-red/50 focus:outline-none transition-all; }
+  
+  .card { @apply bg-audi-gray-900/50 backdrop-blur-sm border border-audi-gray-800 rounded-xl; }
+  .card-hover { @apply hover:border-audi-gray-700 hover:shadow-lg hover:shadow-black/20 transition-all duration-300; }
+  .card-glow { @apply hover:shadow-glow; }
+  
+  .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border; }
+  
+  .glass { @apply bg-audi-gray-900/30 backdrop-blur-xl border border-white/10; }
+  
+  .text-gradient { @apply bg-gradient-to-r from-audi-red to-audi-red-light bg-clip-text text-transparent; }
+  
+  .skeleton { @apply animate-pulse bg-audi-gray-800 rounded; }
+  
+  .rings-animate circle { animation: ringPulse 2s ease-in-out infinite; }
+  .rings-animate circle:nth-child(2) { animation-delay: 0.15s; }
+  .rings-animate circle:nth-child(3) { animation-delay: 0.3s; }
+  .rings-animate circle:nth-child(4) { animation-delay: 0.45s; }
+}
+
+@keyframes ringPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+.line-clamp-1 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.line-clamp-2 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.line-clamp-3 { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
